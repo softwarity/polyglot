@@ -179,20 +179,20 @@ assert.equal(byCode.en.buildTarget, 'flight-folder-frontend:build');
 
 // The shared configuration goes FIRST so the locale keeps winning collisions
 // (its baseHref is what the proxy mounts).
-assert.equal(composeBuildTarget('app:build:fr', 'vatm'), 'app:build:vatm,fr');
+assert.equal(composeBuildTarget('app:build:fr', 'acme'), 'app:build:acme,fr');
 assert.equal(
-  composeBuildTarget('fixture-app:build:development,fr', 'vatm'),
-  'fixture-app:build:vatm,development,fr',
+  composeBuildTarget('fixture-app:build:development,fr', 'acme'),
+  'fixture-app:build:acme,development,fr',
 );
 // No configuration yet on the target (source locale on the default build).
-assert.equal(composeBuildTarget('app:build', 'vatm'), 'app:build:vatm');
+assert.equal(composeBuildTarget('app:build', 'acme'), 'app:build:acme');
 
 // It reaches ng serve as a build-target override, never as a second --configuration:
 // merging two serve configurations would keep one pointer and drop the other.
 const composed = ngServeArgs(withConfig, 4305, {
   prebundle: false,
   supportsPrebundle: false,
-  buildTargetArg: '--browser-target=app:build:vatm,fr',
+  buildTargetArg: '--browser-target=app:build:acme,fr',
 });
 assert.deepEqual(composed, [
   'ng',
@@ -201,7 +201,7 @@ assert.deepEqual(composed, [
   '--port=4305',
   '--host=127.0.0.1',
   '--ssl=false',
-  '--browser-target=app:build:vatm,fr',
+  '--browser-target=app:build:acme,fr',
 ]);
 assert.equal(composed.filter((a) => a.startsWith('--configuration')).length, 1);
 
@@ -223,20 +223,20 @@ assert.match(unknown.stderr, /angular\.json declares: en, fr/);
 // ignored on either side of the "--" — both point at the flag that exists.
 const misplaced = spawnSync(
   'node',
-  [path.join(root, 'bin/polyglot.mjs'), '--', '--configuration=vatm'],
+  [path.join(root, 'bin/polyglot.mjs'), '--', '--configuration=acme'],
   { encoding: 'utf-8' },
 );
 assert.equal(misplaced.status, 1);
-assert.match(misplaced.stderr, /polyglot --port=4200 --build-configuration=vatm/);
+assert.match(misplaced.stderr, /polyglot --port=4200 --build-configuration=acme/);
 
-const wrongName = spawnSync('node', [path.join(root, 'bin/polyglot.mjs'), '--configuration=vatm'], {
+const wrongName = spawnSync('node', [path.join(root, 'bin/polyglot.mjs'), '--configuration=acme'], {
   encoding: 'utf-8',
 });
 assert.equal(wrongName.status, 1, 'a silently ignored --configuration would serve without it');
 assert.match(wrongName.stderr, /not a polyglot option/);
-assert.match(wrongName.stderr, /polyglot --port=4200 --build-configuration=vatm/);
+assert.match(wrongName.stderr, /polyglot --port=4200 --build-configuration=acme/);
 assert.equal(
-  spawnSync('node', [path.join(root, 'bin/polyglot.mjs'), '-c', 'vatm'], { encoding: 'utf-8' })
+  spawnSync('node', [path.join(root, 'bin/polyglot.mjs'), '-c', 'acme'], { encoding: 'utf-8' })
     .status,
   1,
   'the short form is caught too',

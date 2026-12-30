@@ -286,12 +286,12 @@ export function selectLocales(locales, requested) {
 
 /**
  * Compose a shared build configuration into a locale's build target:
- * "app:build:fr" + "vatm" → "app:build:vatm,fr".
+ * "app:build:fr" + "acme" → "app:build:acme,fr".
  *
  * This has to happen on the *build* target, not on `--configuration`. Angular
  * merges a target's configurations left to right, last write wins — and a serve
  * configuration holds nothing but a pointer to a build target, so merging two of
- * them (`--configuration=vatm,fr`) keeps one pointer and silently drops the
+ * them (`--configuration=acme,fr`) keeps one pointer and silently drops the
  * other: either the locale's translations or the shared configuration's options
  * disappear. Build configurations carry the real options (`localize`,
  * `baseHref`, `fileReplacements`…), so there they genuinely compose.

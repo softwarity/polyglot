@@ -102,16 +102,16 @@ orthogonal to the locale (`fileReplacements`, a different `outputPath`…) is co
 into every locale with `--build-configuration`:
 
 ```bash
-polyglot --port=4200 --build-configuration=vatm
+polyglot --port=4200 --build-configuration=acme
 ```
 
 ```text
-[en] ng serve --browser-target=app:build:vatm
-[fr] ng serve --configuration=fr --browser-target=app:build:vatm,fr
-[lo] ng serve --configuration=lo --browser-target=app:build:vatm,lo
+[en] ng serve --browser-target=app:build:acme
+[fr] ng serve --configuration=fr --browser-target=app:build:acme,fr
+[lo] ng serve --configuration=lo --browser-target=app:build:acme,lo
 ```
 
-**Why it can't just be `ng serve --configuration=vatm,fr`.** Angular merges a target's
+**Why it can't just be `ng serve --configuration=acme,fr`.** Angular merges a target's
 configurations left to right, last write wins. A *serve* configuration usually holds
 nothing but a pointer to a build (`browserTarget` / `buildTarget`), so merging two of
 them keeps one pointer and silently drops the other: you get either the locale's
@@ -121,7 +121,7 @@ redirect loop. *Build* configurations carry the real options (`localize`, `baseH
 `fileReplacements`), so that is where polyglot composes, by overriding the build target
 of each instance.
 
-The shared configuration is composed **first**, the locale **last** (`vatm,fr`), so the
+The shared configuration is composed **first**, the locale **last** (`acme,fr`), so the
 locale wins every collision — a variant that sets its own `baseHref` can never move an
 instance out from under its mount. The flag is read from `architect.build.configurations`
 and validated before the locale prompt; the pointer key is detected per workspace

@@ -88,13 +88,13 @@ polyglot --port=4200 --locales=all          # everything angular.json declares</
       the locale (<code>fileReplacements</code>, a different <code>outputPath</code>…) is composed
       into every locale with <code>--build-configuration</code>.
     </p>
-    <app-code lang="bash">polyglot --port=4200 --build-configuration=vatm
+    <app-code lang="bash">polyglot --port=4200 --build-configuration=acme
 
-[en] ng serve --browser-target=app:build:vatm
-[fr] ng serve --configuration=fr --browser-target=app:build:vatm,fr
-[lo] ng serve --configuration=lo --browser-target=app:build:vatm,lo</app-code>
+[en] ng serve --browser-target=app:build:acme
+[fr] ng serve --configuration=fr --browser-target=app:build:acme,fr
+[lo] ng serve --configuration=lo --browser-target=app:build:acme,lo</app-code>
     <p>
-      <strong>Why not simply <code>ng serve --configuration=vatm,fr</code>?</strong> Angular merges
+      <strong>Why not simply <code>ng serve --configuration=acme,fr</code>?</strong> Angular merges
       a target's configurations left to right, last write wins. A <em>serve</em> configuration
       usually holds nothing but a pointer to a build (<code>browserTarget</code> /
       <code>buildTarget</code>), so merging two of them keeps one pointer and silently drops the
@@ -106,7 +106,7 @@ polyglot --port=4200 --locales=all          # everything angular.json declares</
     </p>
     <div class="callout">
       The shared configuration comes <strong>first</strong>, the locale <strong>last</strong>
-      (<code>vatm,fr</code>), so the locale wins every collision — a variant that sets its own
+      (<code>acme,fr</code>), so the locale wins every collision — a variant that sets its own
       <code>baseHref</code> can never move an instance out from under its mount. The name is read
       from <code>architect.build.configurations</code> and validated before the locale prompt; the
       pointer key is detected per workspace (<code>buildTarget</code> on Angular ≥ 17,
@@ -193,13 +193,13 @@ PROXY_PORT=5200 polyglot
 polyglot --port=5200 -- --poll=2000
 
 # Compose a cross-locale build configuration, and forward options too
-polyglot --port=5200 --build-configuration=vatm -- --poll=2000
+polyglot --port=5200 --build-configuration=acme -- --poll=2000
 
 # HTTPS on the proxy port
 polyglot --port=5200 --ssl-cert=./tls.crt --ssl-key=./tls.key
 
 # Fully scripted: no prompt, one variant, three locales
-polyglot --port=5200 --locales=fr,lo,ar --build-configuration=vatm</app-code>
+polyglot --port=5200 --locales=fr,lo,ar --build-configuration=acme</app-code>
 
     <h3>Exit &amp; cleanup</h3>
     <p>
