@@ -1,9 +1,10 @@
 name: Publish softwarity/polyglot to NPM
 run-name: ${{ github.actor }} publish ${{ github.ref_name }} on ${{ github.repository }}
+# Releases publish from ci.yml. This one only repairs a release whose tag exists
+# and whose npm publication failed:
+#   gh workflow run tag.yml --ref v1.2.3
 on:
-  push:
-    tags:
-      - '*'
+  workflow_dispatch:
 
 # id-token: write is required for npm provenance (--provenance).
 permissions:
