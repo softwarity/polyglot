@@ -2,6 +2,10 @@
 
 ## NEXT RELEASE
 
+---
+
+## 1.3.1
+
 ### Security
 - **Proxy dependencies updated** - `http-proxy-middleware` is now at least 3.0.11 and `express` at least 5.3.0, which brings patched versions of `proxy-addr`, `body-parser`, `follow-redirects` and `qs`. Nothing changes in how polyglot is used, and Node 18.19.1 remains the minimum.
 
