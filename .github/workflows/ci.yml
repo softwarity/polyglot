@@ -183,5 +183,12 @@ jobs:
         run: |
           set -e
           printf '%s\n' "$NOTES" > "$RUNNER_TEMP/notes.md"
-          gh release create "$TAG" --verify-tag --title "$TAG" --notes-file "$RUNNER_TEMP/notes.md"
+          # The version is out already: an API hiccup must not leave it without
+          # its release.
+          for i in 1 2 3 4 5; do
+            gh release view "$TAG" >/dev/null 2>&1 && break
+            gh release create "$TAG" --verify-tag --title "$TAG" --notes-file "$RUNNER_TEMP/notes.md" && break
+            [ "$i" = 5 ] && exit 1
+            sleep $((i * 5))
+          done
           echo "## Released $VERSION" >> "$GITHUB_STEP_SUMMARY"
