@@ -2,6 +2,8 @@
 
 ## NEXT RELEASE
 
+Maintenance release: no change in the package, only in the job that releases it.
+
 ---
 
 ## 1.3.2
